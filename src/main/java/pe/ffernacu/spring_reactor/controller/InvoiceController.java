@@ -81,6 +81,16 @@ public class InvoiceController {
         //fm -> fm ? Mono.just(ResponseEntity.noContent().build()) : Mono.just(ResponseEntity.notFound().build())
     }
 
+    @GetMapping("/generateReport/{id}")
+    public Mono<ResponseEntity<byte[]>> generateReport(@PathVariable String id){
+        return iInvoiceService.generateReport(id)
+                .map(bytes -> ResponseEntity
+                        .ok()
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body(bytes))
+                .defaultIfEmpty(ResponseEntity.notFound().build());
+    }
+
     private InvoiceDTO convertToDto(Invoice invoice){
         return modelMapper.map(invoice, InvoiceDTO.class);
     }
