@@ -22,7 +22,7 @@ public class DishDTO {
 
     @Min(value = 1)
     @Max(value = 999)
-    private String priceDish;
+    private Double priceDish;
 
-    private String statusDish;
+    private Boolean statusDish;
 }

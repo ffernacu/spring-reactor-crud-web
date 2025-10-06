@@ -20,7 +20,7 @@ public class User {
     @EqualsAndHashCode.Include
     private String id;
 
-    @Field private String userName;
+    @Field private String username;
 
     @Field private String password;
 

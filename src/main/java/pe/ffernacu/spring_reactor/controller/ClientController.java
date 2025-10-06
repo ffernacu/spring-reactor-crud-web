@@ -116,6 +116,7 @@ public class ClientController {
 
         Mono<File> tempFileMono = Mono.fromCallable(() -> Files.createTempFile("temp", filePart.filename()).toFile());
         Mono<Client> clientMono = iClientService.findById(id);
+
         return tempFileMono
                 .flatMap(tmpFile -> filePart.transferTo(tmpFile).thenReturn(tmpFile))
                 .flatMap(tmpFile -> uploadToCloudinary(tmpFile)
