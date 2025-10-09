@@ -10,6 +10,7 @@ import org.springframework.hateoas.Link;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.server.reactive.ServerHttpRequest;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import pe.ffernacu.spring_reactor.dto.DishDTO;
 import pe.ffernacu.spring_reactor.model.Dish;
@@ -32,7 +33,7 @@ public class DishController {
     @Qualifier("defaultMapper")
     private final ModelMapper modelMapper;
 
-
+    @PreAuthorize("@authValidator.hasAccess()")
     @GetMapping
     public Mono<ResponseEntity<Flux<DishDTO>>> findAll(){
          Flux<DishDTO> fx = iDishService.findAll().map(this::convertToDto);

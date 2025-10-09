@@ -12,6 +12,7 @@ import pe.ffernacu.spring_reactor.dto.DishDTO;
 import pe.ffernacu.spring_reactor.dto.InvoiceDTO;
 import pe.ffernacu.spring_reactor.model.Invoice;
 import pe.ffernacu.spring_reactor.service.IInvoiceService;
+import pe.ffernacu.spring_reactor.validator.RequestValidator;
 import reactor.core.publisher.Mono;
 
 import java.net.URI;
@@ -23,6 +24,8 @@ public class InvoiceHandler {
 
     @Qualifier("invoiceMapper")
     private final ModelMapper modelMapper;
+
+    private final RequestValidator requestValidator;
 
     public Mono<ServerResponse> findAll(ServerRequest request){
         return ServerResponse
@@ -45,6 +48,7 @@ public class InvoiceHandler {
     public Mono<ServerResponse> save(ServerRequest request){
         Mono<InvoiceDTO> invoiceDTOMono = request.bodyToMono(InvoiceDTO.class);
         return  invoiceDTOMono
+                .flatMap(requestValidator::validate)
                 .flatMap(e-> iInvoiceService.save(convertToDocument(e)))
                 .map(this::convertToDto)
                 .flatMap(e -> ServerResponse
